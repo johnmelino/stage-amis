@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comment va ton stage ?</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #eef3ff; margin: 0; padding: 16px; }
+  .carte { max-width: 480px; margin: auto; background: pink; border-radius: 16px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,.1); }
+  h1 { font-size: 22px; text-align: center; }
+  h3 { margin: 18px 0 8px; }
+  input, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; box-sizing: border-box; }
+  .choix { display: flex; flex-wrap: wrap; gap: 8px; }
+  .choix button { padding: 10px 14px; border: 2px solid #fb8c00; background:#f8bbd0 firebrick; color: #4a6cf7; border-radius: 20px; font-size: 15px; cursor: pointer; }
+  .choix button.actif { background: #4a6cf7; color: #fb8c00; }
+  #envoyer { width: 100%; margin-top: 22px; padding: 14px; background: #4a6cf7; color:pink; border: none; border-radius: 10px; font-size: 18px; cursor: pointer; }
+  #erreur { color: red; text-align: center; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="carte">
+  <h1>👋Salut les amis comment vous allez ? J'espère que vous allez tous bien et que chacun se porte à merveille. Je viens par ce petit message vous adresser mes salutations les plus chaleureuses.
+J'aimerais également prendre de vos nouvelles et savoir comment se déroule votre stage respectif. Comment se passent les choses sur vos différents lieux de stage ? Est-ce que tout va bien ? Apprenez-vous beaucoup de nouvelles choses ?
+J'espère que chacun avance bien et que l'expérience se passe dans de bonnes conditions.
+Prenez bien soin de vous et surtout, beaucoup de courage à tous pour la suite de cette aventure professionnelle. N'existez de poser beaucoup de questions </h1>
+  <p style="text-align:center">Clique sur tes réponses, puis envoie-moi le résultat 😊</p>
+
+  <h3>1. Ici! c'est Jean-Eude AKPOU</h3>
+  <input id="nom" placeholder="Écris ton nom">
+
+  <h3>2. Chez moi, le stage se passe bien. Et comme vous le saviez mon se déroule au sein de la CTB</h3>
+  <input id="lieu" placeholder="Entreprise ou lieu">
+
+  <h3>3. L'ambiance au travail</h3>
+  <div class="choix" data-q="ambiance">
+    <button>😍 Super</button>
+    <button>🙂 Bien</button>
+    <button>😐 Moyenne</button>
+    <button>😕 Difficile</button>
+  </div>
+
+  <h3>4. Ton stage se déroule…</h3>
+  <div class="choix" data-q="deroulement">
+    <button>🚀 Très bien</button>
+    <button>👍 Normalement</button>
+    <button>😅 Compliqué</button>
+  </div>
+
+  <h3>5. Tu apprends beaucoup ?</h3>
+  <div class="choix" data-q="apprend">
+    <button>📚 Énormément</button>
+    <button>✏️ Un peu</button>
+    <button>🤷 Pas trop</button>
+  </div>
+
+  <h3>6. Ta plus grande difficulté</h3>
+  <div class="choix" data-q="difficulte">
+    <button>⏰ Les horaires</button>
+    <button>🛠️ Les tâches</button>
+    <button>👥 L'équipe</button>
+    <button>🚌 Le transport</button>
+    <button>✅ Aucune</button>
+  </div>
+
+  <h3>7. Un petit mot pour moi</h3>
+  <textarea id="mot" rows="3" placeholder="Écris ici..."></textarea>
+
+  <button id="envoyer">📲 Envoyer ma réponse sur WhatsApp</button>
+  <div id="erreur"></div>
+</div>
+
+<script>
+  // Ton numéro WhatsApp : code du pays + numéro, sans + ni espaces
+  // Exemple pour le Bénin : 229XXXXXXXX
+  var MON_NUMERO = "22956689484";
+
+  var reponses = {};
+
+  // Quand on clique sur un bouton, on le colore et on garde la réponse
+  document.querySelectorAll(".choix").forEach(function (groupe) {
+    var question = groupe.getAttribute("data-q");
+    groupe.querySelectorAll("button").forEach(function (bouton) {
+      bouton.addEventListener("click", function () {
+        groupe.querySelectorAll("button").forEach(function (b) { b.classList.remove("actif"); });
+        bouton.classList.add("actif");
+        reponses[question] = bouton.textContent;
+      });
+    });
+  });
+
+  // Quand on clique sur Envoyer, on fabrique le message
+  document.getElementById("envoyer").addEventListener("click", function () {
+    var nom = document.getElementById("nom").value.trim();
+    var lieu = document.getElementById("lieu").value.trim();
+    var mot = document.getElementById("mot").value.trim();
+
+    if (nom === "") {
+      document.getElementById("erreur").textContent = "Écris ton nom d'abord 🙂";
+      return;
+    }
+    document.getElementById("erreur").textContent = "";
+
+    var message =
+      "Salut Jean-Eude ! Voici ma réponse 👇\n" +
+      "👤 Nom : " + nom + "\n" +
+      "🏢 Stage : " + lieu + "\n" +
+      "🎭 Ambiance : " + (reponses.ambiance || "-") + "\n" +
+      "📈 Déroulement : " + (reponses.deroulement || "-") + "\n" +
+      "📚 J'apprends : " + (reponses.apprend || "-") + "\n" +
+      "⚠️ Difficulté : " + (reponses.difficulte || "-") + "\n" +
+      "💬 Mot : " + mot;
+
+    window.location.href = "https://wa.me/" + MON_NUMERO + "?text=" + encodeURIComponent(message);
+  });
+</script>
+</body>
+</html>
